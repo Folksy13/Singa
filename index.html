@@ -539,16 +539,19 @@
             font-family: 'uvKits';
             white-space: nowrap;
             pointer-events: none;
+            z-index: 2;
         }
 
         .team-member:hover::after {
             opacity: 1;
         }
 
-        @media (hover: none) and (pointer: coarse) {
-            .team-member::after {
-                opacity: 1;
-            }
+        .team-member-hint {
+            display: none;
+            font-size: 0.6rem;
+            color: #ffffff;
+            margin-top: 5px;
+            font-family: 'uvKits';
         }
 
         .team-member.expanded {
@@ -748,6 +751,10 @@
                 padding: 15px;
                 margin-top: 10px;
             }
+
+            .team-member-hint {
+                display: block;
+            }
         }
 
         @media (max-width: 480px) {
@@ -796,8 +803,15 @@
                 margin-top: 10px;
             }
 
+            .team-member {
+                padding-bottom: 25px;
+            }
+
             .team-member::after {
-                display: none;
+                opacity: 1;
+                font-size: 0.6rem;
+                bottom: 8px;
+                color: #ffffff;
             }
         }
 
@@ -1162,7 +1176,7 @@
         </div>
 
         <footer>
-            <p>© 2024 Singularity Minecraft Server</p>
+            <p>Singularity | Season 1 | 2026</p>
         </footer>
     </div>
 
