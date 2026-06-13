@@ -545,6 +545,12 @@
             opacity: 1;
         }
 
+        @media (hover: none) and (pointer: coarse) {
+            .team-member::after {
+                opacity: 1;
+            }
+        }
+
         .team-member.expanded {
             z-index: 100;
             background: rgba(0, 0, 0, 0.95);
