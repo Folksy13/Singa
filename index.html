@@ -263,6 +263,148 @@
             color: #aaaaaa;
         }
 
+        .side-panel {
+            position: fixed;
+            top: 0;
+            width: 450px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid #ffffff;
+            padding: 20px;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .side-panel.left {
+            left: 0;
+            transform: translateX(-100%);
+        }
+
+        .side-panel.right {
+            right: 0;
+            transform: translateX(100%);
+        }
+
+        .side-panel.open {
+            transform: translateX(0);
+        }
+
+        .panel-toggle {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid #ffffff;
+            color: #ffffff;
+            padding: 15px 10px;
+            cursor: pointer;
+            z-index: 1001;
+            font-family: 'uvKits';
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 5px;
+        }
+
+        .panel-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .panel-toggle.left {
+            left: 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .panel-toggle.right {
+            right: 0;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .panel-toggle.lore {
+            top: 40%;
+        }
+
+        .panel-toggle.events {
+            top: 60%;
+        }
+
+        .panel-content h3 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #000000;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 10px;
+            font-family: 'uvKits';
+        }
+
+        .panel-content p {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-family: 'uvKits';
+        }
+
+        .panel-content .news-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffffff;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .panel-content .news-date {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            margin-bottom: 5px;
+            font-family: 'uvKits';
+        }
+
+        .lore-season {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffffff;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .lore-season-header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lore-season-header h4 {
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-shadow: 1px 1px 0 #000000;
+            margin: 0;
+            font-family: 'uvKits';
+        }
+
+        .lore-season-content {
+            padding: 15px;
+            display: none;
+            border-top: 2px solid #ffffff;
+        }
+
+        .lore-season-content.open {
+            display: block;
+        }
+
+        .lore-season-arrow {
+            font-size: 1.5rem;
+            color: #ffffff;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+
+        .lore-season.open .lore-season-arrow {
+            transform: rotate(180deg);
+        }
+
         .sort-btn {
             padding: 10px 20px;
             font-size: 1.2rem;
@@ -540,7 +682,91 @@
 </head>
 <body>
     <div class="background"></div>
-    
+
+    <!-- Left News Panel -->
+    <div class="side-panel left" id="newsPanel">
+        <div class="panel-content">
+            <h3>НОВОСТИ</h3>
+            <div class="news-item">
+                <div class="news-date">7 дней назад</div>
+                <p>Набор</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">9 месяцев назад</div>
+                <p>Набор</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">9 месяцев назад</div>
+                <p>Старт первого сезона</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">10 месяцев назад</div>
+                <p>Сервер принимает участие в королевской битве составом "Лайн, Эндер, Озди, Тии"</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">30 июня 2025</div>
+                <p>Конец стартового сезона</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Lore Panel -->
+    <div class="side-panel right" id="lorePanel">
+        <div class="panel-content">
+            <h3>ЛОР</h3>
+            <div class="lore-season" onclick="toggleLoreSeason(this)">
+                <div class="lore-season-header">
+                    <h4>СИНГУЛЯРИТИ - ЗАПУСК (0 сезон)</h4>
+                    <span class="lore-season-arrow">&gt;</span>
+                </div>
+                <div class="lore-season-content">
+                    <p>На сервере обнаружена гравитационная аномалия. Игроки, не посещавшие Энд, прыгают на 1 блок. После посещения Энда прыжок увеличивается до 9,5 блоков без утяжелённого шлема, и сокращается до 1,5 блоков с ним. Такие игроки также влияют на мобов, увеличивая их прыжок.</p>
+                    <p>Для исследований построили стеклянный купол. Во время экспериментов появились частицы из Энда. Обнаружены два типа аномальных зон: притяжение и отталкивание от поверхности.</p>
+                    <p>Изучено свойство облучения — игрок теряет нормальную гравитацию и не может передавать энергию другим. Ситуация прогрессирует.</p>
+                    <p>Лайн и Азурп разрушили портал в Энд, подозревая через него аномалии. Основана исследовательская компания ГИК и построена лаборатория с тремя этажами для разных уровней знаний.</p>
+                    <p>Лайн собирает экспедицию в Энд. Там после странной аномалии с эндерманами ростом в 30 блоков они обнаруживают, что шалкеры стали сильнее.</p>
+                    <p>Шалкеры теперь накладывают эффект отравления, наносящий урон. Урон от нескольких шалкеров складывается, даже игрок в полной заритовой броне получает много урона.</p>
+                    <p>Воздействие Энда вызывает фиолетовые частицы, более мощную левитацию и эффект тьмы.</p>
+                    <p>Азурп нашёл чёрную парящую дыру на базе Эша, которая затянула его. После того как дыра исчезла, из неё вылетела корона Эша и упала в лаву, но не сгорела, а осталась плавать на поверхности.</p>
+                    <p>Азурп после взаимодействия с чёрной дырой избавился от всех видов излучения и заражения, и у него восстановилась нормальная гравитация, как у обычного игрока.</p>
+                    <p>Найдена таинственная записка. Группа игроков (автор, Озди, Эндер, Козинак, Ти и Кловер) отправляется к месту, указанному в записке с координатами, и находит огромную лестницу, ведущую в бездну. Спустившись, они оказываются в бункере.</p>
+                    <p>В бункере найдены пять новых предметов: резервуар для антифрм, ловушка для шалкеров, колба для инъекторов, инъектор с лфрм, инъектор с антифрм.</p>
+                    <p>Ловушка для шалкеров нужна, чтобы отлавливать шалкеров и создавать антифоре. С помощью колбы можно наполнить инъектор антифреймом и излечиться от заражения лфрм.</p>
+                    <p>Порядок использования: поймать шалкеров с помощью ловушки, переработать их в специальном оборудовании, передать вещество в колбу, с помощью одной колбы создать восемь инъекторов для излечения. Также колбы можно использовать для питания реактора антифреймом.</p>
+                    <p>В досье описывается левит-фермент (лфрм) — аномальный фермент, присутствующий в атмосфере края. Шалкеры накапливают этот фермент и могут выпускать его в концентрированном виде. При контакте с ферментом организм мгновенно заряжается и становится переносчиком. Есть первичные и вторичные симптомы заражения.</p>
+                    <p>Сезон заканчивается тем, что всех засасывает в некую чёрную дыру.</p>
+                </div>
+            </div>
+            <div class="lore-season" onclick="toggleLoreSeason(this)">
+                <div class="lore-season-header">
+                    <h4>СИНГУЛЯРИТИ - 1 (Текущий)</h4>
+                    <span class="lore-season-arrow">&gt;</span>
+                </div>
+                <div class="lore-season-content">
+                    <p>В мире начинают происходить первые аномалии: появляются странные столбы из красной магмы, а на спавн падает метеорит с непонятным сообщением. Вскоре игроки обнаруживают загадочный маленький росток, который абсолютно неуязвим к разрушению и иссушает всё вокруг себя, а рядом с ним также находят магмовые столбы.</p>
+                    <p>При дальнейшем исследовании в разрастающихся корнях этого растения обнаруживают первые записки, описывающие историю дерева и его способность высасывать жизнь из рек, лесов и морей.</p>
+                    <p>Параллельно с этим Эндер находит другие зашифрованные книги — на особом языке, шифром Цезаря и числовым кодом, которые рассказывают о природных аномалиях, кошмарах, потере памяти и жутких существах с фиолетовыми глазами.</p>
+                    <p>В это же время Озди спускается в шахты и находит пещеру с летающим аметистовым кристаллом, который бьет энергией во всё живое, а также логово неизвестного существа, предупреждающего о надвигающейся тьме.</p>
+                    <p>Дальше события начинают развиваться стремительно: дерево, которое раньше было небольшим, теперь стало совсем огромным и превысило предел высоты самой игры. Вдобавок заражение теперь распространяется прямо на глазах и уже успело охватить все базы игроков, даже самые дальние.</p>
+                    <p>Из древа прямо на поверхности выбрались корни; один из таких корней разрушил одну из адских башен, на месте которой теперь образовалась часть адского измерения. Сущности выбираются из этого измерения и сразу зомбифицируются.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Events Panel -->
+    <div class="side-panel right" id="eventsPanel">
+        <div class="panel-content">
+            <h3>СОБЫТИЯ</h3>
+            <p>Скоро...</p>
+        </div>
+    </div>
+
+    <!-- Panel Toggle Buttons -->
+    <button class="panel-toggle left" onclick="togglePanel('news')">НОВОСТИ</button>
+    <button class="panel-toggle right lore" onclick="togglePanel('lore')">ЛОР</button>
+    <button class="panel-toggle right events" onclick="togglePanel('events')">СОБЫТИЯ</button>
+
     <div class="container">
         <header>
             <div class="logo-container">
@@ -930,6 +1156,17 @@
                     member.style.display = 'none';
                 }
             });
+        }
+
+        function togglePanel(panel) {
+            const panelElement = document.getElementById(panel + 'Panel');
+            panelElement.classList.toggle('open');
+        }
+
+        function toggleLoreSeason(season) {
+            season.classList.toggle('open');
+            const content = season.querySelector('.lore-season-content');
+            content.classList.toggle('open');
         }
     </script>
 
